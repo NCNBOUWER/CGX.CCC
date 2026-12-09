@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {routeBatch} from './router.mjs';
 import {assertBaselineRefs} from './baseline-refs.mjs';
-const pin='57a73f867f5ba976d86eb2995d9809a18c6fd02f8275e20d71f526d02733ca52', root=new URL('../',import.meta.url);
+const pin='7afed7668764f9bd09edf360a1b9999fb6e30a14d34c910c77a785d209d59a86', root=new URL('../',import.meta.url);
 try {
  const [ai,mode,input,output,...extra]=process.argv.slice(2);
  if(!ai||!['run','replay'].includes(mode)||!input||!output||extra.length) throw Error('Expected CGX_AI_CHECKOUT run|replay INPUT.ft5 RECEIPT.ft5');
