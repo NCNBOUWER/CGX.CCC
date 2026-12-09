@@ -10,6 +10,12 @@ try {
   const read=p=>F.decode(readFileSync(new URL(p,repository),'utf8'));
   const atlas=read('library/atlas.ft5');
   if(atlas.schema!=='cgx.ccc.library/1'||atlas.baseline.revision!==pin||atlas.authority!=='none')throw Error('Atlas mismatch');
+  const contributors=new Map(atlas.contributors.map(c=>[c.id,c.profile]));
+  for(const [id,p] of contributors){
+    if(!/^[a-z][a-z0-9-]*$/.test(id)||p!=='contributors/'+id+'/profile.ft5'||read(p).id!==id)throw Error('Contributor mismatch');
+  }
+  const categories=new Set(atlas.categories.map(c=>c.id));
+  if(read(atlas.interop).authority!=='none')throw Error('Invalid interop authority');
   const keys=new Map(), ids=new Set(), stageIds=new Set(), kinds=new Map(atlas.kinds.map(x=>[x.kind,x.folder]));
   for(const s of atlas.stages) {
     if(!/^S(?:[0-9]|1[0-5])$/.test(s.stage)||stageIds.has(s.stage)||s.index!=='library/'+s.stage+'/index.ft5')throw Error('Invalid stage');
@@ -27,7 +33,7 @@ try {
       e.path!=='library/'+e.stage+'/'+kinds.get(e.kind)+'/'+e.variant+'/'+e.id+'.ft5')throw Error('Invalid entry path');
     ids.add(e.id);
     const m=read(e.path);
-    if(m.schema!=='cgx.ccc.application/1'||m.id!==e.id||m.stage!==e.stage||m.kind!==e.kind||m.variant!==e.variant||
+    if(m.schema!=='cgx.ccc.application/1'||m.id!==e.id||m.stage!==e.stage||m.kind!==e.kind||m.variant!==e.variant||m.category!==e.category||m.contributor!==e.contributor||!contributors.has(e.contributor)||!categories.has(e.category)||
        !m.baseline.every(k=>keys.get(e.stage).has(k)))throw Error('Entry or baseline mismatch');
   }
   if(read('contribute/cyc.ft5').canonicalLibrary!=='library/atlas.ft5')throw Error('Disconnected contribution lane');
