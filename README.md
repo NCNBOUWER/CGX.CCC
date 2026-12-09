@@ -1,7 +1,7 @@
 # CGX.CCC
 
-The applied catalogue for products, skills, workflows, APIs, and hostable packages. [Preview the shopfront](shopfront/index.html) or [start a single-pass intake](docs/INTAKE.md). The catalogue is empty until a package passes review. There is no live shop, checkout, installer, or hosted service.
+[Enter the catalogue](shopfront/index.html) · [Private intake](docs/INTAKE.md) · [Five-Trit directory](library/atlas.ft5)
 
-**One review, several destinations.** Review source content once in the private queue. For each finding, independently decide whether it fills a generic gap in [CGX.AI](https://github.com/NCNBOUWER/CGX.AI), describes an applied offering for CCC, or belongs in an existing Grex, LOAD holding, or primary object. References to existing objects are resolved against an owner-verified revision, not a similar name. Preserve the source and private checkpoint separately; reuse them when preparing each destination's patch.
+**CGX** supplies the generic baseline through CGX.AI. **CCC** holds applied workflows, intelligences, and higher-order product and service packages. **CYC** is the user extension and contribution lane; admitted work resolves into the same CCC catalogue. UniSpace keeps its own source and release authority.
 
-The [Five-Trit policy](contracts/policy.ft5) is canonical. The shopfront and this guide are human-facing views. Follow [the release gate](https://github.com/NCNBOUWER/CGX.CCC/issues/1) for the first independently verified package.
+Browse by S stage or function. Blanks and tailored versions are separately identified, not separate catalogues. Plans and templates here are not hosted services or installed intelligences. The first package remains tracked in [issue #1](https://github.com/NCNBOUWER/CGX.CCC/issues/1).
